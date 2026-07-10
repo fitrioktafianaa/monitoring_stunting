@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { 
   IconUser, 
@@ -13,22 +13,35 @@ import {
   IconX 
 } from '@tabler/icons-react';
 
+const defaultData = {
+  nama: "Siti Rahma",
+  email: "siti.rahma@email.com",
+  telepon: "0812 3456 7890",
+  alamat: "Jl. Mawar No. 12, Balikpapan",
+  anak: "Dina Mariana",
+};
+
 export default function ProfilParent() {
   const router = useRouter();
 
-  // State untuk kontrol mode edit
   const [isEditing, setIsEditing] = useState(false);
+  const [nama, setNama] = useState(defaultData.nama);
+  const [email, setEmail] = useState(defaultData.email);
+  const [telepon, setTelepon] = useState(defaultData.telepon);
+  const [alamat, setAlamat] = useState(defaultData.alamat);
+  const [anak, setAnak] = useState(defaultData.anak);
+  const [tempData, setTempData] = useState({ nama: defaultData.nama, email: defaultData.email, telepon: defaultData.telepon, alamat: defaultData.alamat });
 
-  // State untuk menyimpan data profil secara dinamis (load dari localStorage)
-  const saved = typeof window !== 'undefined' ? JSON.parse(localStorage.getItem('profilParent') || 'null') : null;
-  const [nama, setNama] = useState(saved?.nama ?? "Siti Rahma");
-  const [email, setEmail] = useState(saved?.email ?? "siti.rahma@email.com");
-  const [telepon, setTelepon] = useState(saved?.telepon ?? "0812 3456 7890");
-  const [alamat, setAlamat] = useState(saved?.alamat ?? "Jl. Mawar No. 12, Balikpapan");
-  const [anak, setAnak] = useState(saved?.anak ?? "Dina Mariana");
-
-  // State cadangan (untuk mengembalikan data jika user membatalkan edit)
-  const [tempData, setTempData] = useState({ nama, email, telepon, alamat });
+  useEffect(() => {
+    const saved = JSON.parse(localStorage.getItem('profilParent') || 'null');
+    if (saved) {
+      setNama(saved.nama ?? defaultData.nama);
+      setEmail(saved.email ?? defaultData.email);
+      setTelepon(saved.telepon ?? defaultData.telepon);
+      setAlamat(saved.alamat ?? defaultData.alamat);
+      setAnak(saved.anak ?? defaultData.anak);
+    }
+  }, []);
 
   // Fungsi saat tombol edit pensil ditekan
   const handleEditToggle = () => {
