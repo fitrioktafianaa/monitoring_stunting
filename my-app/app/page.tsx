@@ -330,46 +330,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-            {/* Stats Counter Section */}
-      <section className="bg-slate-100/60 border-y border-slate-200/50 py-12">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <div className="flex flex-col gap-1">
-              <span className="text-3xl md:text-4xl font-black text-blue-400 tracking-tight">
-                120+
-              </span>
-              <span className="text-xs md:text-sm text-slate-500 font-semibold tracking-wide uppercase">
-                Posyandu Aktif
-              </span>
-            </div>
-            <div className="flex flex-col gap-1">
-              <span className="text-3xl md:text-4xl font-black text-blue-400 tracking-tight">
-                1.500+
-              </span>
-              <span className="text-xs md:text-sm text-slate-500 font-semibold tracking-wide uppercase">
-                Kader & Nakes
-              </span>
-            </div>
-            <div className="flex flex-col gap-1">
-              <span className="text-3xl md:text-4xl font-black text-blue-400 tracking-tight">
-                18.450+
-              </span>
-              <span className="text-xs md:text-sm text-slate-500 font-semibold tracking-wide uppercase">
-                Balita Termonitor
-              </span>
-            </div>
-            <div className="flex flex-col gap-1">
-              <span className="text-3xl md:text-4xl font-black text-blue-400 tracking-tight">
-                98%
-              </span>
-              <span className="text-xs md:text-sm text-slate-500 font-semibold tracking-wide uppercase">
-                Data Akurat WHO
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Footer Minimalis */}
       <footer className="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-400 font-medium">
         &copy; {new Date().getFullYear()} Monitoring Stunting. 

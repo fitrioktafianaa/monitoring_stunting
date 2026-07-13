@@ -218,7 +218,6 @@ export default function DashboardPage() {
           {/* Grafik Tren Tahunan */}
           <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
             <h3 className="text-lg font-bold text-slate-900 mb-2">Tren Kasus Stunting Balikpapan (2019-2025)</h3>
-            <p className="text-xs text-slate-500 mb-6">Sumber: SSGI, Dinkes Kaltim, BPS Balikpapan</p>
             <div className="flex items-end gap-3 h-72 w-full border-b border-l border-slate-200 p-4 pt-0">
               {dataStuntingTahunan.map((data, index) => (
                 <div key={index} className="flex-1 flex flex-col items-center justify-end gap-2 h-full group relative">
@@ -323,15 +322,6 @@ export default function DashboardPage() {
                 </div>
               ))}
             </div>
-          </div>
-
-          {/* Sumber Data */}
-          <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
-            <p className="text-xs text-slate-500 text-center">
-              <strong>Sumber Data:</strong> Survei Status Gizi Indonesia (SSGI) 2023, 
-              Dinas Kesehatan Provinsi Kalimantan Timur, BPS Kota Balikpapan, 
-              Sistem Informasi Kesehatan (SIK) Nasional
-            </p>
           </div>
         </div>
         )}
